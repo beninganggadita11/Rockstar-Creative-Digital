@@ -1,309 +1,301 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101211">
-  <title>Digital Media — Request Harian</title>
-  <style>
-    :root{color-scheme:dark;--bg:#101211;--panel:#181c1a;--panel-2:#1e2420;--line:#303832;--text:#f2f4f1;--muted:#9ba69e;--accent:#c5f36b;--accent-ink:#19200e;--red:#ff827a;--amber:#f6cb72;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#273326 0,transparent 36%),var(--bg);color:var(--text);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.shell{max-width:1220px;margin:auto;padding:34px 28px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:52px}.brand{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700;letter-spacing:.02em}.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font-weight:900;font-size:17px}.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.04em;margin-top:3px}.repo-pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--muted);font-size:12px}.repo-pill b{color:var(--text);font-weight:600}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;margin:0 0 12px}.intro h1{font-size:clamp(34px,5vw,55px);line-height:1.04;letter-spacing:-.055em;margin:0}.intro p.sub{color:var(--muted);margin:13px 0 0;font-size:14px}.primary,.secondary,.ghost,.danger{border:0;border-radius:11px;padding:11px 16px;font-weight:700;font-size:13px;transition:transform .15s,background .15s}.primary{background:var(--accent);color:var(--accent-ink)}.primary:hover{background:#d6ff88;transform:translateY(-1px)}.secondary{background:var(--panel-2);border:1px solid var(--line);color:var(--text)}.secondary:hover,.ghost:hover{background:#28302a}.ghost{color:var(--muted);background:transparent;padding:9px 11px}.danger{background:#412321;color:#ffb1ab}.actions{display:flex;gap:9px;align-items:center}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}.stat{background:linear-gradient(145deg,#1b201d,#171a18);border:1px solid var(--line);border-radius:15px;padding:17px 19px}.stat .label{font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.stat .num{font-size:27px;font-weight:750;letter-spacing:-.04em;margin-top:10px}.stat .num.lime{color:var(--accent)}.toolbar{display:flex;gap:11px;align-items:center;margin-bottom:13px}.search-wrap{position:relative;flex:1}.search-wrap input{width:100%;padding-left:39px}.search-icon{position:absolute;left:14px;top:11px;color:#859087;font-size:16px;pointer-events:none}.field,.control{width:100%;background:#111512;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;outline:none}.field:focus,.control:focus{border-color:#9cce4a;box-shadow:0 0 0 3px #a5d6571d}.toolbar select{width:180px}.list-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;padding:8px 2px 12px}.request-list{display:grid;gap:10px}.request{display:grid;grid-template-columns:minmax(200px,1.2fr) minmax(140px,.8fr) minmax(180px,1fr) minmax(130px,.7fr) auto;gap:16px;align-items:center;padding:17px 19px;background:var(--panel);border:1px solid var(--line);border-radius:15px;transition:border-color .15s,transform .15s}.request:hover{border-color:#49544b;transform:translateY(-1px)}.request-title{font-weight:700;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.request-title a{text-decoration:none}.request-title a:hover{color:var(--accent)}.request-brief{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cell-label{font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:#78837b;margin-bottom:6px}.cell-value{font-size:12px;color:#e3e7e2;overflow-wrap:anywhere}.due.overdue{color:var(--red)}.due.today{color:var(--amber)}.status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap;background:#252b26;color:#d0d8d1}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#9da99f}.status[data-status="On Progress"]{color:#d6f49b;background:#2c351f}.status[data-status="On Progress"]:before{background:var(--accent)}.status[data-status="Review"]{color:#b6d2ff;background:#202d40}.status[data-status="Review"]:before{background:#85b4ff}.status[data-status="Revision"]{color:#ffd59a;background:#3a2f1e}.status[data-status="Revision"]:before{background:var(--amber)}.status[data-status="Scheduled"]{color:#dfc4ff;background:#332741}.status[data-status="Scheduled"]:before{background:#c39bff}.status[data-status="Published"]{color:#a7e4c2;background:#20372b}.status[data-status="Published"]:before{background:#70d69d}.row-actions{display:flex;gap:3px;justify-content:flex-end}.empty{padding:55px 20px;text-align:center;border:1px dashed #3b453d;border-radius:16px;color:var(--muted);background:#151916}.empty b{display:block;color:var(--text);margin-bottom:7px}.notice{border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.5;margin:0 0 16px;background:#1a2618;border:1px solid #394b2d;color:#d8e6c6}.notice.error{background:#2b1d1b;border-color:#603632;color:#ffc2bc}.notice[hidden]{display:none}.connect-card{max-width:580px;margin:42px auto;padding:29px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.connect-card h2{font-size:23px;margin:0 0 9px;letter-spacing:-.03em}.connect-card p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px}.connect-card label,.form-grid label{display:block;font-size:12px;font-weight:650;color:#dfe4de;margin-bottom:7px}.connect-card .field{margin-bottom:13px}.fineprint{font-size:11px!important;color:#849087!important;margin-top:13px!important}.workspace[hidden],.connect-view[hidden]{display:none}.dialog{width:min(610px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;padding:0;border:1px solid #414a42;border-radius:20px;background:#191e1a;color:var(--text);box-shadow:0 30px 100px #000b}.dialog::backdrop{background:#080b09c9;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:20px 23px;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:20px;letter-spacing:-.03em;margin:0}.dialog-body{padding:20px 23px 23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-grid .wide{grid-column:1/-1}.form-grid .field,.form-grid .control{margin-top:7px}.form-grid textarea{resize:vertical;min-height:105px;line-height:1.5}.helper{display:block;color:#879289;font-size:10px;font-weight:450;margin-top:5px}.dialog-foot{display:flex;justify-content:space-between;gap:9px;margin-top:21px;padding-top:17px;border-top:1px solid var(--line)}.dialog-foot .right{display:flex;gap:9px}.connection{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.connection:before{content:"";width:7px;height:7px;border-radius:50%;background:#82d696}.connection button{font-size:11px;padding:3px 4px}.asset-link{color:#c5f36b;text-decoration:none}.asset-link:hover{text-decoration:underline}.loading{opacity:.55;pointer-events:none}.footer{margin-top:35px;padding-top:17px;border-top:1px solid #252b27;color:#6f7a72;font-size:10px;display:flex;justify-content:space-between;gap:10px}.footer a{color:#9ba69e;text-decoration:none}
-    @media(max-width:850px){.request{grid-template-columns:1fr 1fr;gap:14px}.request-main{grid-column:1/-1}.row-actions{justify-content:flex-start}.stats{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.shell{padding:22px 15px 40px}.topbar{margin-bottom:37px}.repo-pill{font-size:10px;padding:8px 9px}.intro{align-items:flex-start;flex-direction:column}.intro .primary{width:100%}.stats{gap:8px}.stat{padding:13px}.stat .num{font-size:23px}.toolbar{flex-direction:column;align-items:stretch}.toolbar select{width:100%}.request{padding:15px;grid-template-columns:1fr 1fr;gap:12px}.request-main{grid-column:1/-1}.row-actions{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.connect-card{margin:24px auto;padding:22px}.footer{flex-direction:column}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Content Desk</title>
+<meta name="claude:search" content="Daily Content Desk is a content calendar and task tracker. Add daily content with due date, brief, asset link, PIC and status, then filter, search and update progress. Other names: content planner, editorial tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F3F3F3;--surface:#FFF;--sunken:#ECECEC;--line:#D9D9D9;--ink:#333;--muted:#666;--accent:#E36C0A;--accent-ink:#fff;--accent-soft:#FCEBDD;--accent-text:#A84F05;
+--bar:#0B3A63;--bar-muted:#B9C8D8;--bar-pill:#072B4A;--todo:#666;--todo-bg:#ECECEC;--prog:#A84F05;--prog-bg:#FCEBDD;--rev:#6B3FB5;--rev-bg:#EEE6FA;--done:#1E7A3C;--done-bg:#DFF3E5;--bad:#C41F35;--bad-bg:#FCE4E7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081B2E;--surface:#0E2640;--sunken:#14304F;--line:#2A4A6B;--ink:#EDEDED;--muted:#A5B3C2;--accent:#F07F24;--accent-ink:#1A0D02;--accent-soft:#3A2412;--accent-text:#F6A15C;
+--todo:#A5B3C2;--todo-bg:#1A3553;--prog:#F6A15C;--prog-bg:#3A2412;--rev:#C3A6F5;--rev-bg:#2B2152;--done:#6FD08F;--done-bg:#123224;--bad:#FF7F8E;--bad-bg:#3D1820;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#081B2E;--surface:#0E2640;--sunken:#14304F;--line:#2A4A6B;--ink:#EDEDED;--muted:#A5B3C2;--accent:#F07F24;--accent-ink:#1A0D02;--accent-soft:#3A2412;--accent-text:#F6A15C;
+--todo:#A5B3C2;--todo-bg:#1A3553;--prog:#F6A15C;--prog-bg:#3A2412;--rev:#C3A6F5;--rev-bg:#2B2152;--done:#6FD08F;--done-bg:#123224;--bad:#FF7F8E;--bad-bg:#3D1820;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+.bar{background:var(--bar);color:#fff;border-bottom:4px solid var(--accent)}
+.bar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.bar h1{font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;margin-right:auto}
+.tabs{display:flex;gap:4px;background:var(--bar-pill);padding:4px;border-radius:999px;flex-wrap:wrap}
+.tabs a{padding:6px 16px;border-radius:999px;text-decoration:none;color:var(--bar-muted);font-weight:500;font-size:.9rem}
+.tabs a[aria-current=page]{background:var(--accent);color:#fff;font-weight:600}
+main{padding-block:28px 64px}
+.view{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.intro h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+.intro p{margin:6px 0 0;color:var(--muted);max-width:65ch}
+.notice{border:1px solid var(--prog);background:var(--prog-bg);border-radius:10px;padding:12px 16px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 16px;cursor:pointer;display:grid}
+.stat b{font:700 1.8rem/1.1 Jost,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.stat[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text],input[type=date],input[type=url],select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0;max-width:100%}
+.tools input[type=text]{flex:1 1 220px}
+textarea{min-height:100px;resize:vertical}
+.box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunken)}
+tbody tr:hover{background:var(--sunken)}
+tbody tr:last-child td{border-bottom:0}
+.title{border:0;background:none;padding:0;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.sub{color:var(--muted);font-size:.83rem}
+.clip{max-width:260px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+a{color:var(--accent-text)}
+.late{color:var(--bad);font-weight:600}
+select.status{border:0;border-radius:999px;padding:5px 10px;font-weight:600;font-size:.82rem;cursor:pointer}
+.todo{color:var(--todo);background:var(--todo-bg)!important}.prog{color:var(--prog);background:var(--prog-bg)!important}.rev{color:var(--rev);background:var(--rev-bg)!important}.done{color:var(--done);background:var(--done-bg)!important}.hold{color:var(--bad);background:var(--bad-bg)!important}
+select option{color:var(--ink);background:var(--surface)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px}
+.day h3{font-size:1rem}
+.day.today{border-color:var(--accent);border-width:2px}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:8px}
+.item .title{margin-right:auto}
+.chip{border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600}
+form{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.88rem;min-width:0}
+label input,label select,label textarea{font-weight:400;font-size:.95rem;width:100%}
+.card input,.card select,.card textarea,dialog input,dialog select,dialog textarea{background:var(--bg)}
+small{font-weight:400;color:var(--muted)}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad-bg);color:var(--bad)}
+.btn:disabled{opacity:.5}
+.msg{font-size:.9rem;color:var(--muted)}
+.msg.err{color:var(--bad)}
+dialog{border:0;border-radius:14px;padding:22px;background:var(--surface);color:var(--ink);width:min(640px,calc(100vw - 24px))}
+dialog::backdrop{background:rgb(5 10 20/.6)}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">R</div><div>ROCKSTAR CREATIVE<small>DIGITAL MEDIA WORKSPACE</small></div></div>
-      <div class="repo-pill">Workspace <b>· Private</b></div>
-    </header>
+<header class="bar"><div class="wrap">
+  <h1>Daily Content Desk</h1>
+  <nav class="tabs" aria-label="Halaman">
+    <a href="#database" data-tab="database">Database Content</a>
+    <a href="#harian" data-tab="harian">Agenda Harian</a>
+    <a href="#tambah" data-tab="tambah">Tambah Content</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="notice" id="conn" role="status" hidden></div>
 
-    <section class="connect-view" id="connect-view">
-      <div class="intro"><div><p class="eyebrow">Content operations</p><h1>Request harian,<br>lebih teratur.</h1><p class="sub">Kelola brief, deadline, asset, PIC, dan status konten dalam satu tempat.</p></div></div>
-      <div class="connect-card">
-        <h2>Hubungkan workspace</h2>
-        <p>Request disimpan sebagai GitHub Issues di repository tim. Hubungkan dengan fine-grained personal access token yang hanya diberi akses ke repository ini.</p>
-        <div class="notice" id="connect-notice" hidden></div>
-        <form id="connect-form">
-          <label for="token">GitHub fine-grained token</label>
-          <input class="field" type="password" id="token" autocomplete="off" placeholder="github_pat_..." required>
-          <button class="primary" id="connect-button" type="submit">Hubungkan repository</button>
-        </form>
-        <p class="fineprint">Token hanya dipakai di memori halaman ini, tidak disimpan di browser atau repository. Jangan tempel token ke chat atau dokumen bersama. Akses token perlu Issues: Read and write; Metadata: Read-only.</p>
-      </div>
-    </section>
+  <section class="view" id="view-database">
+    <div class="intro"><h2>Database Content</h2><p>Semua content, brief, aset, PIC, dan progresnya. Status bisa diganti langsung di tabel; klik judul untuk mengubah detail.</p></div>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input type="text" id="q" placeholder="Cari content, brief, PIC…" aria-label="Cari">
+      <select id="fpic" aria-label="Filter PIC"></select>
+      <input type="date" id="fdate" aria-label="Filter due date">
+      <button type="button" class="btn ghost" id="reset">Reset filter</button>
+      <button type="button" class="btn ghost" id="copy">Salin ke spreadsheet</button>
+    </div>
+    <div class="box">
+      <table>
+        <thead><tr><th>Content</th><th>Due Date</th><th>Brief</th><th>Asset</th><th>PIC</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+  </section>
 
-    <main class="workspace" id="workspace" hidden>
-      <div class="intro">
-        <div><p class="eyebrow">Content operations · <span id="welcome-name">Tim Digital Media</span></p><h1>Request harian,<br>lebih teratur.</h1><p class="sub">Satu board untuk brief, deadline, asset, PIC, dan progres konten.</p></div>
-        <button class="primary" id="new-request">＋&nbsp; Buat request</button>
-      </div>
-      <div class="notice error" id="app-notice" hidden></div>
-      <section class="stats" aria-label="Ringkasan request">
-        <div class="stat"><div class="label">Total request</div><div class="num" id="stat-total">0</div></div>
-        <div class="stat"><div class="label">Perlu dikerjakan</div><div class="num lime" id="stat-active">0</div></div>
-        <div class="stat"><div class="label">Due hari ini</div><div class="num" id="stat-today">0</div></div>
-        <div class="stat"><div class="label">Terlambat</div><div class="num" id="stat-overdue">0</div></div>
-      </section>
-      <div class="toolbar">
-        <div class="search-wrap"><span class="search-icon">⌕</span><input class="field" id="search" type="search" placeholder="Cari content, brief, atau PIC..."></div>
-        <select class="control" id="status-filter" aria-label="Filter status"><option value="">Semua status</option></select>
-        <button class="secondary" id="refresh">↻&nbsp; Refresh</button>
-      </div>
-      <div class="list-meta"><span id="result-count">0 request</span><span class="connection">Terhubung sebagai <b id="connected-user"></b><button class="ghost" id="disconnect">Keluar</button></span></div>
-      <section class="request-list" id="request-list" aria-live="polite"></section>
-      <footer class="footer"><span>Requests tersimpan di GitHub Issues · perubahan terlihat oleh anggota dengan akses repository</span><a id="repo-link" target="_blank" rel="noreferrer">Buka repository ↗</a></footer>
-    </main>
-  </div>
+  <section class="view" id="view-harian" hidden>
+    <div class="intro"><h2>Agenda Harian</h2><p>Content yang belum selesai dan sudah lewat, lalu jadwal hari ini dan seterusnya.</p></div>
+    <div class="view" id="days"></div>
+  </section>
 
-  <dialog class="dialog" id="request-dialog">
-    <form id="request-form">
-      <div class="dialog-head"><h2 id="dialog-title">Buat request</h2><button class="ghost" id="close-dialog" type="button" aria-label="Tutup">✕</button></div>
-      <div class="dialog-body">
-        <div class="form-grid">
-          <label class="wide">Content / judul konten<input class="field" name="content" maxlength="200" placeholder="Contoh: Promo akhir tahun — landing page" required></label>
-          <label>Due Date<input class="field" type="date" name="dueDate" required></label>
-          <label>PIC<input class="field" name="pic" maxlength="100" placeholder="Nama atau username" required></label>
-          <label class="wide">Brief<textarea class="field" name="brief" maxlength="5000" placeholder="Tujuan, audiens, pesan utama, format, CTA..." required></textarea></label>
-          <label class="wide">Asset <span class="helper">Link file atau folder (opsional)</span><input class="field" type="url" name="asset" maxlength="500" placeholder="https://drive.google.com/..."></label>
-          <label>Status<select class="control" name="status" id="form-status"></select></label>
-        </div>
-        <div class="notice error" id="form-notice" hidden></div>
-        <div class="dialog-foot"><span class="helper">Disimpan sebagai GitHub Issue.</span><div class="right"><button class="secondary" id="cancel-dialog" type="button">Batal</button><button class="primary" id="save-request" type="submit">Simpan request</button></div></div>
-      </div>
+  <section class="view" id="view-tambah" hidden>
+    <div class="intro"><h2>Tambah Content</h2><p>Isi content baru. Setelah disimpan langsung masuk ke database.</p></div>
+    <form id="add" class="card">
+      <div id="addfields" class="view"></div>
+      <div class="actions"><button class="btn" type="submit">Simpan content</button><span class="msg" id="addmsg" role="status">Kolom bertanda * wajib diisi.</span></div>
     </form>
-  </dialog>
+  </section>
+</main>
 
-  <script>
-    'use strict';
-    const OWNER = 'beninganggadita11';
-    const REPO = 'Rockstar-Creative-Digital';
-    const API_ROOT = 'https://api.github.com';
-    const STATUSES = ['Backlog', 'On Progress', 'Review', 'Revision', 'Scheduled', 'Published'];
-    const MARKER = '<!-- DIGITAL_MEDIA_REQUEST_V1 -->';
-    let token = '';
-    let requests = [];
-    let editingIssue = null;
-    const $ = (selector) => document.querySelector(selector);
+<dialog id="dlg" aria-label="Detail content">
+  <form id="edit">
+    <h2>Detail content</h2>
+    <div id="editfields" class="view"></div>
+    <div class="actions">
+      <button class="btn" type="submit">Simpan perubahan</button>
+      <button class="btn ghost" type="button" id="close">Tutup</button>
+      <button class="btn bad" type="button" id="del">Hapus</button>
+      <span class="msg" id="editmsg" role="status"></span>
+    </div>
+  </form>
+</dialog>
 
-    function escapeHTML(value) {
-      return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-    }
-    function safeHttpUrl(value) {
-      try {
-        const url = new URL(value);
-        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
-      } catch {
-        return '';
-      }
-    }
-    function localDate() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
-    }
-    function dateLabel(value) {
-      if (!value) return 'Belum ditentukan';
-      const date = new Date(`${value}T00:00:00`);
-      return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'}).format(date);
-    }
-    function showNotice(element, message) {
-      element.textContent = message;
-      element.hidden = false;
-    }
-    function clearNotice(element) { element.textContent = ''; element.hidden = true; }
-    function apiMessage(data, status) {
-      if (status === 401) return 'Token tidak valid atau sudah kedaluwarsa. Periksa token lalu coba lagi.';
-      if (status === 403) return 'GitHub menolak akses. Pastikan token memiliki izin Issues: Read and write untuk repository ini.';
-      if (status === 404) return 'Repository tidak ditemukan atau token tidak memiliki akses ke repository private ini.';
-      return data?.message || `Permintaan GitHub gagal (HTTP ${status}).`;
-    }
-    async function api(path, options = {}) {
-      const url = path.startsWith('https://') ? path : `${API_ROOT}${path}`;
-      const response = await fetch(url, { ...options, headers: { 'Accept':'application/vnd.github+json', 'Authorization':`Bearer ${token}`, 'X-GitHub-Api-Version':'2022-11-28', ...(options.body ? {'Content-Type':'application/json'} : {}), ...options.headers } });
-      let data = null;
-      if (response.status !== 204) {
-        try { data = await response.json(); } catch { data = null; }
-      }
-      if (!response.ok) throw new Error(apiMessage(data, response.status));
-      return { data, link:response.headers.get('Link') || '' };
-    }
-    function hasNext(link) { return /rel="next"/.test(link); }
-    function readIssue(issue) {
-      const body = issue.body || '';
-      if (!body.includes(MARKER)) return null;
-      const content = body.slice(body.indexOf(MARKER) + MARKER.length).trimStart();
-      const briefMarker = '\nBrief:\n';
-      const briefIndex = content.indexOf(briefMarker);
-      if (briefIndex < 0) return null;
-      const header = content.slice(0, briefIndex).split('\n');
-      const values = {};
-      for (const line of header) {
-        const match = line.match(/^(Due Date|PIC|Status|Asset):\s*(.*)$/);
-        if (match) values[match[1]] = match[2];
-      }
-      return { number:issue.number, url:issue.html_url, content:issue.title, dueDate:values['Due Date'] || '', pic:values.PIC || '', status:STATUSES.includes(values.Status) ? values.Status : 'Backlog', asset:values.Asset || '', brief:content.slice(briefIndex + briefMarker.length).trim(), updatedAt:issue.updated_at };
-    }
-    function writeBody(item) {
-      const clean = (value) => String(value || '').replace(/\r/g,'').trim();
-      return `${MARKER}\nDue Date: ${clean(item.dueDate)}\nPIC: ${clean(item.pic)}\nStatus: ${clean(item.status)}\nAsset: ${clean(item.asset)}\nBrief:\n${clean(item.brief)}`;
-    }
-    async function loadRequests() {
-      const all = [];
-      let path = `/repos/${OWNER}/${REPO}/issues?state=all&per_page=100&sort=updated&direction=desc`;
-      while (path) {
-        const result = await api(path);
-        for (const issue of result.data || []) {
-          if (!issue.pull_request) {
-            const parsed = readIssue(issue);
-            if (parsed) all.push(parsed);
-          }
-        }
-        path = hasNext(result.link) ? result.link.match(/<([^>]+)>;\s*rel="next"/)[1] : '';
-      }
-      requests = all;
-      render();
-    }
-    function updateSummary() {
-      const today = localDate();
-      $('#stat-total').textContent = requests.length;
-      $('#stat-active').textContent = requests.filter((item) => item.status !== 'Published').length;
-      $('#stat-today').textContent = requests.filter((item) => item.dueDate === today && item.status !== 'Published').length;
-      $('#stat-overdue').textContent = requests.filter((item) => item.dueDate && item.dueDate < today && item.status !== 'Published').length;
-    }
-    function render() {
-      updateSummary();
-      const query = $('#search').value.trim().toLowerCase();
-      const status = $('#status-filter').value;
-      const filtered = requests.filter((item) => (!status || item.status === status) && (!query || `${item.content} ${item.brief} ${item.pic}`.toLowerCase().includes(query)))
-        .sort((a,b) => (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31'));
-      $('#result-count').textContent = `${filtered.length} request${filtered.length === 1 ? '' : ''}`;
-      const list = $('#request-list');
-      if (!filtered.length) {
-        list.innerHTML = `<div class="empty"><b>${requests.length ? 'Tidak ada request yang cocok' : 'Belum ada request'}</b>${requests.length ? 'Coba ubah kata kunci atau filter.' : 'Buat request pertama untuk mulai mengatur pekerjaan tim.'}</div>`;
-        return;
-      }
-      const today = localDate();
-      list.innerHTML = filtered.map((item) => {
-        const dueClass = item.dueDate && item.status !== 'Published' && item.dueDate < today ? 'overdue' : item.dueDate && item.status !== 'Published' && item.dueDate === today ? 'today' : '';
-        const assetUrl = safeHttpUrl(item.asset);
-        const asset = assetUrl ? `<a class="asset-link" href="${escapeHTML(assetUrl)}" target="_blank" rel="noreferrer">Buka asset ↗</a>` : escapeHTML(item.asset || '—');
-        const issueUrl = `https://github.com/${OWNER}/${REPO}/issues/${item.number}`;
-        return `<article class="request">
-          <div class="request-main"><div class="request-title"><a href="${issueUrl}" target="_blank" rel="noreferrer">${escapeHTML(item.content)} ↗</a></div><div class="request-brief">${escapeHTML(item.brief)}</div></div>
-          <div><div class="cell-label">Due Date</div><div class="cell-value due ${dueClass}">${escapeHTML(dateLabel(item.dueDate))}</div></div>
-          <div><div class="cell-label">Asset</div><div class="cell-value">${asset}</div></div>
-          <div><div class="cell-label">PIC</div><div class="cell-value">${escapeHTML(item.pic || '—')}</div></div>
-          <div><span class="status" data-status="${escapeHTML(item.status)}">${escapeHTML(item.status)}</span><div class="row-actions"><button class="ghost edit-button" data-issue="${item.number}">Edit</button></div></div>
-        </article>`;
-      }).join('');
-      list.querySelectorAll('.edit-button').forEach((button) => button.addEventListener('click', () => openEditor(Number(button.dataset.issue))));
-    }
-    function openEditor(issueNumber = null) {
-      editingIssue = issueNumber ? requests.find((item) => item.number === issueNumber) : null;
-      const form = $('#request-form');
-      form.reset();
-      $('#dialog-title').textContent = editingIssue ? 'Edit request' : 'Buat request';
-      $('#save-request').textContent = editingIssue ? 'Simpan perubahan' : 'Simpan request';
-      clearNotice($('#form-notice'));
-      form.elements.content.value = editingIssue?.content || '';
-      form.elements.dueDate.value = editingIssue?.dueDate || '';
-      form.elements.brief.value = editingIssue?.brief || '';
-      form.elements.asset.value = editingIssue?.asset || '';
-      form.elements.pic.value = editingIssue?.pic || '';
-      form.elements.status.value = editingIssue?.status || 'Backlog';
-      $('#request-dialog').showModal();
-    }
-    async function saveRequest(event) {
-      event.preventDefault();
-      const button = $('#save-request');
-      const form = event.currentTarget;
-      const item = { content:form.elements.content.value.trim(), dueDate:form.elements.dueDate.value, brief:form.elements.brief.value.trim(), asset:form.elements.asset.value.trim(), pic:form.elements.pic.value.trim(), status:form.elements.status.value };
-      button.disabled = true;
-      button.textContent = 'Menyimpan…';
-      clearNotice($('#form-notice'));
-      try {
-        const payload = JSON.stringify({ title:item.content, body:writeBody(item) });
-        if (editingIssue) {
-          await api(`/repos/${OWNER}/${REPO}/issues/${editingIssue.number}`, { method:'PATCH', body:payload });
-        } else {
-          await api(`/repos/${OWNER}/${REPO}/issues`, { method:'POST', body:payload });
-        }
-        $('#request-dialog').close();
-        await loadRequests();
-        clearNotice($('#app-notice'));
-      } catch (error) {
-        showNotice($('#form-notice'), error.message || 'Request gagal disimpan. Coba lagi.');
-      } finally {
-        button.disabled = false;
-        button.textContent = editingIssue ? 'Simpan perubahan' : 'Simpan request';
-      }
-    }
-    async function connect(event) {
-      event.preventDefault();
-      const button = $('#connect-button');
-      const notice = $('#connect-notice');
-      const enteredToken = $('#token').value.trim();
-      clearNotice(notice);
-      if (!enteredToken) return;
-      button.disabled = true;
-      button.textContent = 'Menghubungkan…';
-      token = enteredToken;
-      try {
-        const [profile] = await Promise.all([api('/user'), api(`/repos/${OWNER}/${REPO}`)]);
-        await loadRequests();
-        $('#welcome-name').textContent = profile.data.name || profile.data.login;
-        $('#connected-user').textContent = profile.data.login;
-        $('#repo-link').href = `https://github.com/${OWNER}/${REPO}`;
-        $('#connect-view').hidden = true;
-        $('#workspace').hidden = false;
-        $('#token').value = '';
-      } catch (error) {
-        token = '';
-        showNotice(notice, error.message || 'Tidak dapat terhubung. Periksa token dan izin repository.');
-      } finally {
-        button.disabled = false;
-        button.textContent = 'Hubungkan repository';
-      }
-    }
-    async function refresh() {
-      const button = $('#refresh');
-      button.disabled = true;
-      button.textContent = 'Memuat…';
-      try {
-        await loadRequests();
-        clearNotice($('#app-notice'));
-      } catch (error) {
-        showNotice($('#app-notice'), error.message || 'Gagal memuat request.');
-      } finally {
-        button.disabled = false;
-        button.textContent = '↻  Refresh';
-      }
-    }
-    function disconnect() {
-      token = '';
-      requests = [];
-      $('#workspace').hidden = true;
-      $('#connect-view').hidden = false;
-      clearNotice($('#connect-notice'));
-    }
-    for (const status of STATUSES) {
-      const option = document.createElement('option');
-      option.value = status;
-      option.textContent = status;
-      $('#status-filter').append(option.cloneNode(true));
-      $('#form-status').append(option);
-    }
-    $('#connect-form').addEventListener('submit', connect);
-    $('#request-form').addEventListener('submit', saveRequest);
-    $('#new-request').addEventListener('click', () => openEditor());
-    $('#refresh').addEventListener('click', refresh);
-    $('#disconnect').addEventListener('click', disconnect);
-    $('#search').addEventListener('input', render);
-    $('#status-filter').addEventListener('change', render);
-    $('#close-dialog').addEventListener('click', () => $('#request-dialog').close());
-    $('#cancel-dialog').addEventListener('click', () => $('#request-dialog').close());
-    $('#request-dialog').addEventListener('click', (event) => { if (event.target === $('#request-dialog')) $('#request-dialog').close(); });
-  </script>
+<script type="module">
+/* Agar data dipakai bersama saat di-hosting sendiri (mis. GitHub Pages), isi config Firebase milikmu di sini.
+   Kosong = data hanya tersimpan di browser ini. Di claude.ai, database bawaan dipakai otomatis. */
+const firebaseConfig = { apiKey:"", authDomain:"", projectId:"", appId:"" };
+
+const STATUS = {todo:"Not Started", prog:"In Progress", rev:"Review", done:"Done", hold:"On Hold"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today = () => iso(new Date());
+const fmt = s => s ? new Date(s+"T00:00:00").toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"}) : "Tanpa tanggal";
+const late = r => r.status !== "done" && r.due && r.due < today();
+const link = u => /^https?:\/\//i.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener">Buka asset</a>` : u ? esc(u) : '<span class="sub">Belum ada</span>';
+const options = sel => Object.entries(STATUS).map(([k,v]) => `<option value="${k}" ${k===sel?"selected":""}>${v}</option>`).join("");
+
+let items = [], filter = "all", openId = null, store = null;
+
+/* ---------- form ---------- */
+const fields = p => `
+  <label>Content *<input type="text" id="${p}-content" name="content" required maxlength="200" placeholder="mis. Reels promo akhir tahun"></label>
+  <div class="grid">
+    <label>Due Date *<input type="date" id="${p}-due" name="due" required></label>
+    <label>PIC *<input type="text" id="${p}-pic" name="pic" required maxlength="60" list="pics" placeholder="Nama penanggung jawab"></label>
+    <label>Status<select id="${p}-status" name="status">${options("todo")}</select></label>
+  </div>
+  <label>Brief<textarea id="${p}-brief" name="brief" maxlength="5000" placeholder="Objective, pesan utama, format, referensi, atau link brief"></textarea></label>
+  <label>Asset<input type="text" id="${p}-asset" name="asset" maxlength="1000" placeholder="Link Google Drive / Figma / Canva"></label>`;
+$("addfields").innerHTML = fields("a") + '<datalist id="pics"></datalist>';
+$("editfields").innerHTML = fields("e");
+const read = form => Object.fromEntries([...new FormData(form)].map(([k,v]) => [k, v.trim()]));
+
+/* ---------- render ---------- */
+function render(){
+  const pics = [...new Set(items.map(r => r.pic).filter(Boolean))].sort();
+  const cur = $("fpic").value;
+  $("fpic").innerHTML = '<option value="">Semua PIC</option>' + pics.map(p => `<option>${esc(p)}</option>`).join("");
+  $("fpic").value = pics.includes(cur) ? cur : "";
+  $("pics").innerHTML = pics.map(p => `<option value="${esc(p)}">`).join("");
+
+  const count = k => k === "all" ? items.length : k === "today" ? items.filter(r => r.due === today()).length : k === "late" ? items.filter(late).length : items.filter(r => r.status === k).length;
+  const cards = [["all","Semua content"],["today","Due hari ini"],["late","Lewat deadline"], ...Object.entries(STATUS)];
+  const focused = document.activeElement?.dataset?.f;
+  $("stats").innerHTML = cards.map(([k,v]) => `<button type="button" class="stat" data-f="${k}" aria-pressed="${filter===k}"><b>${count(k)}</b><span>${v}</span></button>`).join("");
+  if (focused) $("stats").querySelector(`[data-f="${focused}"]`)?.focus();
+
+  const list = visible();
+  $("rows").innerHTML = list.map(r => `<tr>
+    <td><button type="button" class="title" data-open="${esc(r.id)}">${esc(r.content)}</button></td>
+    <td class="${late(r)?"late":""}">${esc(fmt(r.due))}${late(r)?"<div>Lewat deadline</div>":""}</td>
+    <td><div class="clip">${esc(r.brief) || '<span class="sub">Belum ada</span>'}</div></td>
+    <td>${link(r.asset)}</td>
+    <td>${esc(r.pic)}</td>
+    <td><select class="status ${STATUS[r.status]?r.status:"todo"}" data-id="${esc(r.id)}" aria-label="Status ${esc(r.content)}">${options(r.status)}</select></td></tr>`).join("");
+  $("empty").hidden = list.length > 0;
+  $("empty").textContent = items.length ? "Tidak ada content yang cocok dengan filter." : "Belum ada content. Buka tab Tambah Content untuk mengisi yang pertama.";
+
+  const groups = new Map();
+  const open = items.filter(late), next = items.filter(r => r.due >= today());
+  if (open.length) groups.set("late", open);
+  groups.set(today(), []);
+  next.sort((a,b) => a.due.localeCompare(b.due)).forEach(r => { if (!groups.has(r.due)) groups.set(r.due, []); groups.get(r.due).push(r); });
+  $("days").innerHTML = [...groups].map(([d,rs]) => `<div class="day ${d===today()?"today":""}">
+    <h3 class="${d==="late"?"late":""}">${d==="late" ? "Lewat deadline" : (d===today()?"Hari ini · ":"") + esc(fmt(d))}</h3>
+    ${rs.map(r => `<div class="item"><button type="button" class="title" data-open="${esc(r.id)}">${esc(r.content)}</button><span class="sub">${esc(r.pic)}</span><span class="chip ${STATUS[r.status]?r.status:"todo"}">${STATUS[r.status]||STATUS.todo}</span></div>`).join("") || '<span class="sub">Tidak ada content.</span>'}</div>`).join("");
+}
+function visible(){
+  const q = $("q").value.toLowerCase(), pic = $("fpic").value, date = $("fdate").value;
+  return items.filter(r => (filter === "all" || (filter === "today" ? r.due === today() : filter === "late" ? late(r) : r.status === filter))
+    && (!pic || r.pic === pic) && (!date || r.due === date)
+    && (!q || [r.content,r.brief,r.pic,r.asset].join(" ").toLowerCase().includes(q)))
+    .sort((a,b) => (a.status==="done") - (b.status==="done") || (a.due||"9").localeCompare(b.due||"9"));
+}
+
+/* ---------- events ---------- */
+function route(){
+  const v = ["harian","tambah"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "database";
+  for (const n of ["database","harian","tambah"]) $("view-"+n).hidden = n !== v;
+  document.querySelectorAll("[data-tab]").forEach(a => a.setAttribute("aria-current", a.dataset.tab === v ? "page" : "false"));
+}
+addEventListener("hashchange", route); route();
+$("stats").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
+for (const id of ["q","fpic","fdate"]) $(id).addEventListener("input", render);
+$("reset").addEventListener("click", () => { filter = "all"; $("q").value = $("fpic").value = $("fdate").value = ""; render(); });
+function say(el, text, err){ $(el).textContent = text; $(el).className = "msg" + (err ? " err" : ""); }
+const why = e => "Gagal menyimpan" + (e?.code ? " (" + e.code + ")" : "") + ". Coba lagi.";
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  const r = items.find(x => x.id === b.dataset.open); if (!r) return;
+  openId = r.id;
+  for (const k of ["content","due","pic","status","brief","asset"]) $("e-"+k).value = r[k] || "";
+  $("del").textContent = "Hapus"; say("editmsg", ""); $("dlg").showModal();
+});
+$("close").addEventListener("click", () => $("dlg").close());
+$("rows").addEventListener("change", async e => {
+  const s = e.target.closest("select[data-id]"); if (!s) return;
+  try { await store.update(s.dataset.id, {status:s.value}); } catch (err) { notice(why(err)); render(); }
+});
+$("add").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!store) return say("addmsg", "Database masih dimuat, coba sebentar lagi.", true);
+  const data = read(e.target);
+  if (!data.content || !data.pic) return say("addmsg", "Content dan PIC wajib diisi.", true);
+  const btn = e.target.querySelector("[type=submit]"); btn.disabled = true;
+  try { await store.set(crypto.randomUUID(), {...data, createdAt:new Date().toISOString()}); e.target.reset(); say("addmsg", "Tersimpan."); location.hash = "database"; }
+  catch (err) { say("addmsg", why(err), true); }
+  finally { btn.disabled = false; }
+});
+$("edit").addEventListener("submit", async e => {
+  e.preventDefault();
+  try { await store.update(openId, read(e.target)); $("dlg").close(); } catch (err) { say("editmsg", why(err), true); }
+});
+$("del").addEventListener("click", async () => {
+  if ($("del").textContent === "Hapus") { $("del").textContent = "Klik lagi untuk hapus"; return; }
+  try { await store.remove(openId); $("dlg").close(); } catch (err) { say("editmsg", why(err), true); }
+});
+$("copy").addEventListener("click", async () => {
+  const cell = v => { v = String(v ?? "").replace(/[\t\r\n]+/g, " "); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+  const tsv = [["Content","Due Date","Brief","Asset","PIC","Status"], ...visible().map(r => [r.content,r.due,r.brief,r.asset,r.pic,STATUS[r.status]])].map(row => row.map(cell).join("\t")).join("\n");
+  try { await navigator.clipboard.writeText(tsv); $("copy").textContent = "Tersalin, tempel di Sheets"; } catch { $("copy").textContent = "Gagal menyalin"; }
+  setTimeout(() => $("copy").textContent = "Salin ke spreadsheet", 2500);
+});
+
+/* ---------- data: claude.ai database, Firebase, atau lokal ---------- */
+function notice(t){ $("conn").textContent = t; $("conn").hidden = !t; }
+const got = list => { items = list; render(); };
+const lost = e => notice("Koneksi ke database terputus" + (e?.code ? " (" + e.code + ")" : "") + ". Muat ulang halaman.");
+
+async function connect(){
+  if (window.claude?.use) {
+    const db = await window.claude.use("db");
+    if (!db) return notice("Database tidak tersedia. Masuk ke akun Claude untuk melihat dan mengisi content.");
+    const col = db.collection("contents");
+    col.onSnapshot(s => got(s.docs.map(d => ({...d.data(), id:d.id}))), lost);
+    return { set:(id,d) => db.doc("contents/"+id).set(d), update:(id,d) => db.doc("contents/"+id).update(d), remove:id => db.doc("contents/"+id).delete() };
+  }
+  if (firebaseConfig.apiKey) {
+    const v = "https://www.gstatic.com/firebasejs/10.14.1/";
+    const {initializeApp} = await import(v+"firebase-app.js");
+    const fs = await import(v+"firebase-firestore.js");
+    const db = fs.getFirestore(initializeApp(firebaseConfig)), ref = id => fs.doc(db,"contents",id);
+    fs.onSnapshot(fs.collection(db,"contents"), s => got(s.docs.map(d => ({...d.data(), id:d.id}))), lost);
+    return { set:(id,d) => fs.setDoc(ref(id),d), update:(id,d) => fs.updateDoc(ref(id),d), remove:id => fs.deleteDoc(ref(id)) };
+  }
+  const KEY = "content-desk-v1";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const pull = () => got(Object.entries(load()).map(([id,v]) => ({...v, id})));
+  const write = fn => { const d = load(); fn(d); localStorage.setItem(KEY, JSON.stringify(d)); pull(); };
+  notice("Mode lokal: data hanya tersimpan di browser ini dan belum dibagikan ke tim.");
+  addEventListener("storage", pull); pull();
+  return { set:async (id,d) => write(a => a[id] = d), update:async (id,d) => write(a => a[id] = {...a[id], ...d}), remove:async id => write(a => delete a[id]) };
+}
+// pertahankan isian form tambah kalau halaman diperbarui
+window.claude?.hot?.snapshot?.(() => read($("add")));
+const restore = d => { for (const [k,v] of Object.entries(d || {})) if (v && $("a-"+k)) $("a-"+k).value = v; };
+if (window.claude?.hot?.ready) window.claude.hot.ready(restore); else restore(window.claude?.hot?.data);
+render();
+connect().then(s => store = s).catch(lost);
+</script>
 </body>
 </html>
