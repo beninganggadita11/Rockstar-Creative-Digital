@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Content Desk</title>
+<meta name="claude:search" content="Daily Content Desk is a content calendar and task tracker. Add daily content with due date, brief, asset link, PIC and status, then filter, search and update progress. Other names: content planner, editorial tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F3F3F3;--surface:#FFF;--sunken:#ECECEC;--line:#D9D9D9;--ink:#333;--muted:#666;--accent:#E36C0A;--accent-ink:#fff;--accent-soft:#FCEBDD;--accent-text:#A84F05;
+--bar:#0B3A63;--bar-muted:#B9C8D8;--bar-pill:#072B4A;--todo:#666;--todo-bg:#ECECEC;--prog:#A84F05;--prog-bg:#FCEBDD;--rev:#6B3FB5;--rev-bg:#EEE6FA;--done:#1E7A3C;--done-bg:#DFF3E5;--bad:#C41F35;--bad-bg:#FCE4E7;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081B2E;--surface:#0E2640;--sunken:#14304F;--line:#2A4A6B;--ink:#EDEDED;--muted:#A5B3C2;--accent:#F07F24;--accent-ink:#1A0D02;--accent-soft:#3A2412;--accent-text:#F6A15C;
+--todo:#A5B3C2;--todo-bg:#1A3553;--prog:#F6A15C;--prog-bg:#3A2412;--rev:#C3A6F5;--rev-bg:#2B2152;--done:#6FD08F;--done-bg:#123224;--bad:#FF7F8E;--bad-bg:#3D1820;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#081B2E;--surface:#0E2640;--sunken:#14304F;--line:#2A4A6B;--ink:#EDEDED;--muted:#A5B3C2;--accent:#F07F24;--accent-ink:#1A0D02;--accent-soft:#3A2412;--accent-text:#F6A15C;
+--todo:#A5B3C2;--todo-bg:#1A3553;--prog:#F6A15C;--prog-bg:#3A2412;--rev:#C3A6F5;--rev-bg:#2B2152;--done:#6FD08F;--done-bg:#123224;--bad:#FF7F8E;--bad-bg:#3D1820;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Jost,system-ui,sans-serif;margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px}
+.bar{background:var(--bar);color:#fff;border-bottom:4px solid var(--accent)}
+.bar .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px}
+.bar h1{font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em;margin-right:auto}
+.tabs{display:flex;gap:4px;background:var(--bar-pill);padding:4px;border-radius:999px;flex-wrap:wrap}
+.tabs a{padding:6px 16px;border-radius:999px;text-decoration:none;color:var(--bar-muted);font-weight:500;font-size:.9rem}
+.tabs a[aria-current=page]{background:var(--accent);color:#fff;font-weight:600}
+main{padding-block:28px 64px}
+.view{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.intro h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+.intro p{margin:6px 0 0;color:var(--muted);max-width:65ch}
+.notice{border:1px solid var(--prog);background:var(--prog-bg);border-radius:10px;padding:12px 16px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.stat{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 16px;cursor:pointer;display:grid}
+.stat b{font:700 1.8rem/1.1 Jost,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.stat[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text],input[type=date],input[type=url],select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0;max-width:100%}
+.tools input[type=text]{flex:1 1 220px}
+textarea{min-height:100px;resize:vertical}
+.box{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunken)}
+tbody tr:hover{background:var(--sunken)}
+tbody tr:last-child td{border-bottom:0}
+.title{border:0;background:none;padding:0;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.sub{color:var(--muted);font-size:.83rem}
+.clip{max-width:260px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+a{color:var(--accent-text)}
+.late{color:var(--bad);font-weight:600}
+select.status{border:0;border-radius:999px;padding:5px 10px;font-weight:600;font-size:.82rem;cursor:pointer}
+.todo{color:var(--todo);background:var(--todo-bg)!important}.prog{color:var(--prog);background:var(--prog-bg)!important}.rev{color:var(--rev);background:var(--rev-bg)!important}.done{color:var(--done);background:var(--done-bg)!important}.hold{color:var(--bad);background:var(--bad-bg)!important}
+select option{color:var(--ink);background:var(--surface)}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+tbody tr.now td:first-child{box-shadow:inset 4px 0 var(--accent);font-weight:700}
+form{display:grid;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.88rem;min-width:0}
+label input,label select,label textarea{font-weight:400;font-size:.95rem;width:100%}
+.card input,.card select,.card textarea,dialog input,dialog select,dialog textarea{background:var(--bg)}
+small{font-weight:400;color:var(--muted)}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad-bg);color:var(--bad)}
+.btn:disabled{opacity:.5}
+.msg{font-size:.9rem;color:var(--muted)}
+.msg.err{color:var(--bad)}
+dialog{border:0;border-radius:14px;padding:22px;background:var(--surface);color:var(--ink);width:min(640px,calc(100vw - 24px))}
+dialog::backdrop{background:rgb(5 10 20/.6)}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <h1>Daily Content Desk</h1>
+  <nav class="tabs" aria-label="Halaman">
+    <a href="#tambah" data-tab="tambah">Daily Assignment</a>
+    <a href="#harian" data-tab="harian">Daily Tracking</a>
+    <a href="#database" data-tab="database">Database General</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="notice" id="conn" role="status" hidden></div>
+
+  <section class="view" id="view-tambah">
+    <div class="intro"><h2>Daily Assignment</h2><p>Isi content baru. Setelah disimpan langsung masuk ke database.</p></div>
+    <form id="add" class="card">
+      <div id="addfields" class="view"></div>
+      <div class="actions"><button class="btn" type="submit">Simpan content</button><span class="msg" id="addmsg" role="status">Kolom bertanda * wajib diisi.</span></div>
+    </form>
+  </section>
+
+  <section class="view" id="view-harian" hidden>
+    <div class="intro"><h2>Daily Tracking</h2><p>Content yang belum selesai dan sudah lewat, lalu jadwal hari ini dan seterusnya.</p></div>
+    <div class="box">
+      <table>
+        <thead><tr><th>No</th><th>Task</th><th>Due Date</th><th>Brief</th><th>Asset (link)</th><th>PIC</th><th>Status</th></tr></thead>
+        <tbody id="agenda"></tbody>
+      </table>
+      <div class="empty" id="noagenda" hidden>Belum ada task. Isi lewat tab Daily Assignment.</div>
+    </div>
+  </section>
+
+  <section class="view" id="view-database" hidden>
+    <div class="intro"><h2>Database General</h2><p>Semua content, brief, aset, PIC, dan progresnya. Status bisa diganti langsung di tabel; klik judul untuk mengubah detail.</p></div>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <input type="text" id="q" placeholder="Cari content, brief, PIC…" aria-label="Cari">
+      <select id="fpic" aria-label="Filter PIC"></select>
+      <input type="date" id="fdate" aria-label="Filter due date">
+      <button type="button" class="btn ghost" id="reset">Reset filter</button>
+      <button type="button" class="btn ghost" id="copy">Salin ke spreadsheet</button>
+    </div>
+    <div class="box">
+      <table>
+        <thead><tr><th>Content</th><th>Due Date</th><th>Brief</th><th>Asset</th><th>PIC</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-label="Detail content">
+  <form id="edit">
+    <h2>Detail content</h2>
+    <div id="editfields" class="view"></div>
+    <div class="actions">
+      <button class="btn" type="submit">Simpan perubahan</button>
+      <button class="btn ghost" type="button" id="close">Tutup</button>
+      <button class="btn bad" type="button" id="del">Hapus</button>
+      <span class="msg" id="editmsg" role="status"></span>
+    </div>
+  </form>
+</dialog>
+
+<script type="module">
+/* Agar data dipakai bersama saat di-hosting sendiri (mis. GitHub Pages), isi config Firebase milikmu di sini.
+   Kosong = data hanya tersimpan di browser ini. Di claude.ai, database bawaan dipakai otomatis. */
+const firebaseConfig = { apiKey:"", authDomain:"", projectId:"", appId:"" };
+
+const STATUS = {todo:"Not Started", prog:"In Progress", rev:"Review", done:"Done", hold:"On Hold"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today = () => iso(new Date());
+const fmt = s => s ? new Date(s+"T00:00:00").toLocaleDateString("id-ID",{weekday:"short",day:"numeric",month:"short",year:"numeric"}) : "Tanpa tanggal";
+const late = r => r.status !== "done" && r.due && r.due < today();
+const link = u => /^https?:\/\//i.test(u || "") ? `<a href="${esc(u)}" target="_blank" rel="noopener">Buka asset</a>` : u ? esc(u) : '<span class="sub">Belum ada</span>';
+const options = sel => Object.entries(STATUS).map(([k,v]) => `<option value="${k}" ${k===sel?"selected":""}>${v}</option>`).join("");
+
+const statusSelect = r => `<select class="status ${STATUS[r.status]?r.status:"todo"}" data-id="${esc(r.id)}" aria-label="Status ${esc(r.content)}">${options(r.status)}</select>`;
+let items = [], filter = "all", openId = null, store = null;
+
+/* ---------- form ---------- */
+const fields = p => `
+  <label>Content *<input type="text" id="${p}-content" name="content" required maxlength="200" placeholder="mis. Reels promo akhir tahun"></label>
+  <div class="grid">
+    <label>Due Date *<input type="date" id="${p}-due" name="due" required></label>
+    <label>PIC *<input type="text" id="${p}-pic" name="pic" required maxlength="60" list="pics" placeholder="Nama penanggung jawab"></label>
+    <label>Status<select id="${p}-status" name="status">${options("todo")}</select></label>
+  </div>
+  <label>Brief<textarea id="${p}-brief" name="brief" maxlength="5000" placeholder="Objective, pesan utama, format, referensi, atau link brief"></textarea></label>
+  <label>Asset<input type="text" id="${p}-asset" name="asset" maxlength="1000" placeholder="Link Google Drive / Figma / Canva"></label>`;
+$("addfields").innerHTML = fields("a") + '<datalist id="pics"></datalist>';
+$("editfields").innerHTML = fields("e");
+const read = form => Object.fromEntries([...new FormData(form)].map(([k,v]) => [k, v.trim()]));
+
+/* ---------- render ---------- */
+function render(){
+  const pics = [...new Set(items.map(r => r.pic).filter(Boolean))].sort();
+  const cur = $("fpic").value;
+  $("fpic").innerHTML = '<option value="">Semua PIC</option>' + pics.map(p => `<option>${esc(p)}</option>`).join("");
+  $("fpic").value = pics.includes(cur) ? cur : "";
+  $("pics").innerHTML = pics.map(p => `<option value="${esc(p)}">`).join("");
+
+  const count = k => k === "all" ? items.length : k === "today" ? items.filter(r => r.due === today()).length : k === "late" ? items.filter(late).length : items.filter(r => r.status === k).length;
+  const cards = [["all","Semua content"],["today","Due hari ini"],["late","Lewat deadline"], ...Object.entries(STATUS)];
+  const focused = document.activeElement?.dataset?.f;
+  $("stats").innerHTML = cards.map(([k,v]) => `<button type="button" class="stat" data-f="${k}" aria-pressed="${filter===k}"><b>${count(k)}</b><span>${v}</span></button>`).join("");
+  if (focused) $("stats").querySelector(`[data-f="${focused}"]`)?.focus();
+
+  const list = visible();
+  $("rows").innerHTML = list.map(r => `<tr>
+    <td><button type="button" class="title" data-open="${esc(r.id)}">${esc(r.content)}</button></td>
+    <td class="${late(r)?"late":""}">${esc(fmt(r.due))}${late(r)?"<div>Lewat deadline</div>":""}</td>
+    <td><div class="clip">${esc(r.brief) || '<span class="sub">Belum ada</span>'}</div></td>
+    <td>${link(r.asset)}</td>
+    <td>${esc(r.pic)}</td>
+    <td>${statusSelect(r)}</td></tr>`).join("");
+  $("empty").hidden = list.length > 0;
+  $("empty").textContent = items.length ? "Tidak ada content yang cocok dengan filter." : "Belum ada content. Buka tab Daily Assignment untuk mengisi yang pertama.";
+
+  const agenda = [...items.filter(late), ...items.filter(r => !r.due || r.due >= today())]
+    .sort((x,y) => (x.due||"9999").localeCompare(y.due||"9999"));
+  $("agenda").innerHTML = agenda.map((r,i) => `<tr class="${r.due===today()?"now":""}">
+    <td>${i+1}</td>
+    <td><button type="button" class="title" data-open="${esc(r.id)}">${esc(r.content)}</button></td>
+    <td class="${late(r)?"late":""}">${esc(fmt(r.due))}${late(r)?"<div>Lewat deadline</div>":r.due===today()?"<div class='sub'>Hari ini</div>":""}</td>
+    <td><div class="clip">${esc(r.brief) || '<span class="sub">Belum ada</span>'}</div></td>
+    <td>${link(r.asset)}</td>
+    <td>${esc(r.pic)}</td>
+    <td>${statusSelect(r)}</td></tr>`).join("");
+  $("noagenda").hidden = agenda.length > 0;
+}
+function visible(){
+  const q = $("q").value.toLowerCase(), pic = $("fpic").value, date = $("fdate").value;
+  return items.filter(r => (filter === "all" || (filter === "today" ? r.due === today() : filter === "late" ? late(r) : r.status === filter))
+    && (!pic || r.pic === pic) && (!date || r.due === date)
+    && (!q || [r.content,r.brief,r.pic,r.asset].join(" ").toLowerCase().includes(q)))
+    .sort((a,b) => (a.status==="done") - (b.status==="done") || (a.due||"9").localeCompare(b.due||"9"));
+}
+
+/* ---------- events ---------- */
+function route(){
+  const v = ["harian","database"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "tambah";
+  for (const n of ["database","harian","tambah"]) $("view-"+n).hidden = n !== v;
+  document.querySelectorAll("[data-tab]").forEach(a => a.setAttribute("aria-current", a.dataset.tab === v ? "page" : "false"));
+}
+addEventListener("hashchange", route); route();
+$("stats").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filter = b.dataset.f; render(); } });
+for (const id of ["q","fpic","fdate"]) $(id).addEventListener("input", render);
+$("reset").addEventListener("click", () => { filter = "all"; $("q").value = $("fpic").value = $("fdate").value = ""; render(); });
+function say(el, text, err){ $(el).textContent = text; $(el).className = "msg" + (err ? " err" : ""); }
+const why = e => "Gagal menyimpan" + (e?.code ? " (" + e.code + ")" : "") + ". Coba lagi.";
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-open]"); if (!b) return;
+  const r = items.find(x => x.id === b.dataset.open); if (!r) return;
+  openId = r.id;
+  for (const k of ["content","due","pic","status","brief","asset"]) $("e-"+k).value = r[k] || "";
+  $("del").textContent = "Hapus"; say("editmsg", ""); $("dlg").showModal();
+});
+$("close").addEventListener("click", () => $("dlg").close());
+for (const id of ["rows","agenda"]) $(id).addEventListener("change", async e => {
+  const s = e.target.closest("select[data-id]"); if (!s) return;
+  try { await store.update(s.dataset.id, {status:s.value}); } catch (err) { notice(why(err)); render(); }
+});
+$("add").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!store) return say("addmsg", "Database masih dimuat, coba sebentar lagi.", true);
+  const data = read(e.target);
+  if (!data.content || !data.pic) return say("addmsg", "Content dan PIC wajib diisi.", true);
+  const btn = e.target.querySelector("[type=submit]"); btn.disabled = true;
+  try { await store.set(crypto.randomUUID(), {...data, createdAt:new Date().toISOString()}); e.target.reset(); say("addmsg", "Tersimpan."); location.hash = "database"; }
+  catch (err) { say("addmsg", why(err), true); }
+  finally { btn.disabled = false; }
+});
+$("edit").addEventListener("submit", async e => {
+  e.preventDefault();
+  try { await store.update(openId, read(e.target)); $("dlg").close(); } catch (err) { say("editmsg", why(err), true); }
+});
+$("del").addEventListener("click", async () => {
+  if ($("del").textContent === "Hapus") { $("del").textContent = "Klik lagi untuk hapus"; return; }
+  try { await store.remove(openId); $("dlg").close(); } catch (err) { say("editmsg", why(err), true); }
+});
+$("copy").addEventListener("click", async () => {
+  const cell = v => { v = String(v ?? "").replace(/[\t\r\n]+/g, " "); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+  const tsv = [["Content","Due Date","Brief","Asset","PIC","Status"], ...visible().map(r => [r.content,r.due,r.brief,r.asset,r.pic,STATUS[r.status]])].map(row => row.map(cell).join("\t")).join("\n");
+  try { await navigator.clipboard.writeText(tsv); $("copy").textContent = "Tersalin, tempel di Sheets"; } catch { $("copy").textContent = "Gagal menyalin"; }
+  setTimeout(() => $("copy").textContent = "Salin ke spreadsheet", 2500);
+});
+
+/* ---------- data: claude.ai database, Firebase, atau lokal ---------- */
+function notice(t){ $("conn").textContent = t; $("conn").hidden = !t; }
+const got = list => { items = list; render(); };
+const lost = e => notice("Koneksi ke database terputus" + (e?.code ? " (" + e.code + ")" : "") + ". Muat ulang halaman.");
+
+async function connect(){
+  if (window.claude?.use) {
+    const db = await window.claude.use("db");
+    if (!db) return notice("Database tidak tersedia. Masuk ke akun Claude untuk melihat dan mengisi content.");
+    const col = db.collection("contents");
+    col.onSnapshot(s => got(s.docs.map(d => ({...d.data(), id:d.id}))), lost);
+    return { set:(id,d) => db.doc("contents/"+id).set(d), update:(id,d) => db.doc("contents/"+id).update(d), remove:id => db.doc("contents/"+id).delete() };
+  }
+  if (firebaseConfig.apiKey) {
+    const v = "https://www.gstatic.com/firebasejs/10.14.1/";
+    const {initializeApp} = await import(v+"firebase-app.js");
+    const fs = await import(v+"firebase-firestore.js");
+    const db = fs.getFirestore(initializeApp(firebaseConfig)), ref = id => fs.doc(db,"contents",id);
+    fs.onSnapshot(fs.collection(db,"contents"), s => got(s.docs.map(d => ({...d.data(), id:d.id}))), lost);
+    return { set:(id,d) => fs.setDoc(ref(id),d), update:(id,d) => fs.updateDoc(ref(id),d), remove:id => fs.deleteDoc(ref(id)) };
+  }
+  const KEY = "content-desk-v1";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const pull = () => got(Object.entries(load()).map(([id,v]) => ({...v, id})));
+  const write = fn => { const d = load(); fn(d); localStorage.setItem(KEY, JSON.stringify(d)); pull(); };
+  notice("Mode lokal: data hanya tersimpan di browser ini dan belum dibagikan ke tim.");
+  addEventListener("storage", pull); pull();
+  return { set:async (id,d) => write(a => a[id] = d), update:async (id,d) => write(a => a[id] = {...a[id], ...d}), remove:async id => write(a => delete a[id]) };
+}
+// pertahankan isian form tambah kalau halaman diperbarui
+window.claude?.hot?.snapshot?.(() => read($("add")));
+const restore = d => { for (const [k,v] of Object.entries(d || {})) if (v && $("a-"+k)) $("a-"+k).value = v; };
+if (window.claude?.hot?.ready) window.claude.hot.ready(restore); else restore(window.claude?.hot?.data);
+render();
+connect().then(s => store = s).catch(lost);
+</script>
+</body>
+</html>
