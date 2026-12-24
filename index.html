@@ -90,6 +90,14 @@
     function escapeHTML(value) {
       return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
     }
+    function safeHttpUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+      } catch {
+        return '';
+      }
+    }
     function localDate() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
@@ -177,10 +185,12 @@
       }
       const today = localDate();
       list.innerHTML = filtered.map((item) => {
-        const dueClass = item.status !== 'Published' && item.dueDate < today ? 'overdue' : item.status !== 'Published' && item.dueDate === today ? 'today' : '';
-        const asset = item.asset ? `<a class="asset-link" href="${escapeHTML(item.asset)}" target="_blank" rel="noreferrer">Buka asset ↗</a>` : '—';
+        const dueClass = item.dueDate && item.status !== 'Published' && item.dueDate < today ? 'overdue' : item.dueDate && item.status !== 'Published' && item.dueDate === today ? 'today' : '';
+        const assetUrl = safeHttpUrl(item.asset);
+        const asset = assetUrl ? `<a class="asset-link" href="${escapeHTML(assetUrl)}" target="_blank" rel="noreferrer">Buka asset ↗</a>` : escapeHTML(item.asset || '—');
+        const issueUrl = `https://github.com/${OWNER}/${REPO}/issues/${item.number}`;
         return `<article class="request">
-          <div class="request-main"><div class="request-title"><a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${escapeHTML(item.content)} ↗</a></div><div class="request-brief">${escapeHTML(item.brief)}</div></div>
+          <div class="request-main"><div class="request-title"><a href="${issueUrl}" target="_blank" rel="noreferrer">${escapeHTML(item.content)} ↗</a></div><div class="request-brief">${escapeHTML(item.brief)}</div></div>
           <div><div class="cell-label">Due Date</div><div class="cell-value due ${dueClass}">${escapeHTML(dateLabel(item.dueDate))}</div></div>
           <div><div class="cell-label">Asset</div><div class="cell-value">${asset}</div></div>
           <div><div class="cell-label">PIC</div><div class="cell-value">${escapeHTML(item.pic || '—')}</div></div>
