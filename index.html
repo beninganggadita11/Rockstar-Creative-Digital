@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101211">
+  <title>Digital Media — Request Harian</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101211;--panel:#181c1a;--panel-2:#1e2420;--line:#303832;--text:#f2f4f1;--muted:#9ba69e;--accent:#c5f36b;--accent-ink:#19200e;--red:#ff827a;--amber:#f6cb72;--radius:18px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#273326 0,transparent 36%),var(--bg);color:var(--text);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}.shell{max-width:1220px;margin:auto;padding:34px 28px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:52px}.brand{display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700;letter-spacing:.02em}.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink);font-weight:900;font-size:17px}.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.04em;margin-top:3px}.repo-pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--muted);font-size:12px}.repo-pill b{color:var(--text);font-weight:600}.intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;margin:0 0 12px}.intro h1{font-size:clamp(34px,5vw,55px);line-height:1.04;letter-spacing:-.055em;margin:0}.intro p.sub{color:var(--muted);margin:13px 0 0;font-size:14px}.primary,.secondary,.ghost,.danger{border:0;border-radius:11px;padding:11px 16px;font-weight:700;font-size:13px;transition:transform .15s,background .15s}.primary{background:var(--accent);color:var(--accent-ink)}.primary:hover{background:#d6ff88;transform:translateY(-1px)}.secondary{background:var(--panel-2);border:1px solid var(--line);color:var(--text)}.secondary:hover,.ghost:hover{background:#28302a}.ghost{color:var(--muted);background:transparent;padding:9px 11px}.danger{background:#412321;color:#ffb1ab}.actions{display:flex;gap:9px;align-items:center}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 22px}.stat{background:linear-gradient(145deg,#1b201d,#171a18);border:1px solid var(--line);border-radius:15px;padding:17px 19px}.stat .label{font-size:11px;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}.stat .num{font-size:27px;font-weight:750;letter-spacing:-.04em;margin-top:10px}.stat .num.lime{color:var(--accent)}.toolbar{display:flex;gap:11px;align-items:center;margin-bottom:13px}.search-wrap{position:relative;flex:1}.search-wrap input{width:100%;padding-left:39px}.search-icon{position:absolute;left:14px;top:11px;color:#859087;font-size:16px;pointer-events:none}.field,.control{width:100%;background:#111512;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;outline:none}.field:focus,.control:focus{border-color:#9cce4a;box-shadow:0 0 0 3px #a5d6571d}.toolbar select{width:180px}.list-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;padding:8px 2px 12px}.request-list{display:grid;gap:10px}.request{display:grid;grid-template-columns:minmax(200px,1.2fr) minmax(140px,.8fr) minmax(180px,1fr) minmax(130px,.7fr) auto;gap:16px;align-items:center;padding:17px 19px;background:var(--panel);border:1px solid var(--line);border-radius:15px;transition:border-color .15s,transform .15s}.request:hover{border-color:#49544b;transform:translateY(-1px)}.request-title{font-weight:700;font-size:14px;line-height:1.35;overflow-wrap:anywhere}.request-title a{text-decoration:none}.request-title a:hover{color:var(--accent)}.request-brief{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cell-label{font-size:10px;text-transform:uppercase;letter-spacing:.11em;color:#78837b;margin-bottom:6px}.cell-value{font-size:12px;color:#e3e7e2;overflow-wrap:anywhere}.due.overdue{color:var(--red)}.due.today{color:var(--amber)}.status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;white-space:nowrap;background:#252b26;color:#d0d8d1}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#9da99f}.status[data-status="On Progress"]{color:#d6f49b;background:#2c351f}.status[data-status="On Progress"]:before{background:var(--accent)}.status[data-status="Review"]{color:#b6d2ff;background:#202d40}.status[data-status="Review"]:before{background:#85b4ff}.status[data-status="Revision"]{color:#ffd59a;background:#3a2f1e}.status[data-status="Revision"]:before{background:var(--amber)}.status[data-status="Scheduled"]{color:#dfc4ff;background:#332741}.status[data-status="Scheduled"]:before{background:#c39bff}.status[data-status="Published"]{color:#a7e4c2;background:#20372b}.status[data-status="Published"]:before{background:#70d69d}.row-actions{display:flex;gap:3px;justify-content:flex-end}.empty{padding:55px 20px;text-align:center;border:1px dashed #3b453d;border-radius:16px;color:var(--muted);background:#151916}.empty b{display:block;color:var(--text);margin-bottom:7px}.notice{border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.5;margin:0 0 16px;background:#1a2618;border:1px solid #394b2d;color:#d8e6c6}.notice.error{background:#2b1d1b;border-color:#603632;color:#ffc2bc}.notice[hidden]{display:none}.connect-card{max-width:580px;margin:42px auto;padding:29px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.connect-card h2{font-size:23px;margin:0 0 9px;letter-spacing:-.03em}.connect-card p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 18px}.connect-card label,.form-grid label{display:block;font-size:12px;font-weight:650;color:#dfe4de;margin-bottom:7px}.connect-card .field{margin-bottom:13px}.fineprint{font-size:11px!important;color:#849087!important;margin-top:13px!important}.workspace[hidden],.connect-view[hidden]{display:none}.dialog{width:min(610px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;padding:0;border:1px solid #414a42;border-radius:20px;background:#191e1a;color:var(--text);box-shadow:0 30px 100px #000b}.dialog::backdrop{background:#080b09c9;backdrop-filter:blur(4px)}.dialog-head{display:flex;justify-content:space-between;align-items:center;padding:20px 23px;border-bottom:1px solid var(--line)}.dialog-head h2{font-size:20px;letter-spacing:-.03em;margin:0}.dialog-body{padding:20px 23px 23px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.form-grid .wide{grid-column:1/-1}.form-grid .field,.form-grid .control{margin-top:7px}.form-grid textarea{resize:vertical;min-height:105px;line-height:1.5}.helper{display:block;color:#879289;font-size:10px;font-weight:450;margin-top:5px}.dialog-foot{display:flex;justify-content:space-between;gap:9px;margin-top:21px;padding-top:17px;border-top:1px solid var(--line)}.dialog-foot .right{display:flex;gap:9px}.connection{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px}.connection:before{content:"";width:7px;height:7px;border-radius:50%;background:#82d696}.connection button{font-size:11px;padding:3px 4px}.asset-link{color:#c5f36b;text-decoration:none}.asset-link:hover{text-decoration:underline}.loading{opacity:.55;pointer-events:none}.footer{margin-top:35px;padding-top:17px;border-top:1px solid #252b27;color:#6f7a72;font-size:10px;display:flex;justify-content:space-between;gap:10px}.footer a{color:#9ba69e;text-decoration:none}
+    @media(max-width:850px){.request{grid-template-columns:1fr 1fr;gap:14px}.request-main{grid-column:1/-1}.row-actions{justify-content:flex-start}.stats{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.shell{padding:22px 15px 40px}.topbar{margin-bottom:37px}.repo-pill{font-size:10px;padding:8px 9px}.intro{align-items:flex-start;flex-direction:column}.intro .primary{width:100%}.stats{gap:8px}.stat{padding:13px}.stat .num{font-size:23px}.toolbar{flex-direction:column;align-items:stretch}.toolbar select{width:100%}.request{padding:15px;grid-template-columns:1fr 1fr;gap:12px}.request-main{grid-column:1/-1}.row-actions{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.connect-card{margin:24px auto;padding:22px}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">R</div><div>ROCKSTAR CREATIVE<small>DIGITAL MEDIA WORKSPACE</small></div></div>
+      <div class="repo-pill">Workspace <b>· Private</b></div>
+    </header>
+
+    <section class="connect-view" id="connect-view">
+      <div class="intro"><div><p class="eyebrow">Content operations</p><h1>Request harian,<br>lebih teratur.</h1><p class="sub">Kelola brief, deadline, asset, PIC, dan status konten dalam satu tempat.</p></div></div>
+      <div class="connect-card">
+        <h2>Hubungkan workspace</h2>
+        <p>Request disimpan sebagai GitHub Issues di repository tim. Hubungkan dengan fine-grained personal access token yang hanya diberi akses ke repository ini.</p>
+        <div class="notice" id="connect-notice" hidden></div>
+        <form id="connect-form">
+          <label for="token">GitHub fine-grained token</label>
+          <input class="field" type="password" id="token" autocomplete="off" placeholder="github_pat_..." required>
+          <button class="primary" id="connect-button" type="submit">Hubungkan repository</button>
+        </form>
+        <p class="fineprint">Token hanya dipakai di memori halaman ini, tidak disimpan di browser atau repository. Jangan tempel token ke chat atau dokumen bersama. Akses token perlu Issues: Read and write; Metadata: Read-only.</p>
+      </div>
+    </section>
+
+    <main class="workspace" id="workspace" hidden>
+      <div class="intro">
+        <div><p class="eyebrow">Content operations · <span id="welcome-name">Tim Digital Media</span></p><h1>Request harian,<br>lebih teratur.</h1><p class="sub">Satu board untuk brief, deadline, asset, PIC, dan progres konten.</p></div>
+        <button class="primary" id="new-request">＋&nbsp; Buat request</button>
+      </div>
+      <div class="notice error" id="app-notice" hidden></div>
+      <section class="stats" aria-label="Ringkasan request">
+        <div class="stat"><div class="label">Total request</div><div class="num" id="stat-total">0</div></div>
+        <div class="stat"><div class="label">Perlu dikerjakan</div><div class="num lime" id="stat-active">0</div></div>
+        <div class="stat"><div class="label">Due hari ini</div><div class="num" id="stat-today">0</div></div>
+        <div class="stat"><div class="label">Terlambat</div><div class="num" id="stat-overdue">0</div></div>
+      </section>
+      <div class="toolbar">
+        <div class="search-wrap"><span class="search-icon">⌕</span><input class="field" id="search" type="search" placeholder="Cari content, brief, atau PIC..."></div>
+        <select class="control" id="status-filter" aria-label="Filter status"><option value="">Semua status</option></select>
+        <button class="secondary" id="refresh">↻&nbsp; Refresh</button>
+      </div>
+      <div class="list-meta"><span id="result-count">0 request</span><span class="connection">Terhubung sebagai <b id="connected-user"></b><button class="ghost" id="disconnect">Keluar</button></span></div>
+      <section class="request-list" id="request-list" aria-live="polite"></section>
+      <footer class="footer"><span>Requests tersimpan di GitHub Issues · perubahan terlihat oleh anggota dengan akses repository</span><a id="repo-link" target="_blank" rel="noreferrer">Buka repository ↗</a></footer>
+    </main>
+  </div>
+
+  <dialog class="dialog" id="request-dialog">
+    <form id="request-form">
+      <div class="dialog-head"><h2 id="dialog-title">Buat request</h2><button class="ghost" id="close-dialog" type="button" aria-label="Tutup">✕</button></div>
+      <div class="dialog-body">
+        <div class="form-grid">
+          <label class="wide">Content / judul konten<input class="field" name="content" maxlength="200" placeholder="Contoh: Promo akhir tahun — landing page" required></label>
+          <label>Due Date<input class="field" type="date" name="dueDate" required></label>
+          <label>PIC<input class="field" name="pic" maxlength="100" placeholder="Nama atau username" required></label>
+          <label class="wide">Brief<textarea class="field" name="brief" maxlength="5000" placeholder="Tujuan, audiens, pesan utama, format, CTA..." required></textarea></label>
+          <label class="wide">Asset <span class="helper">Link file atau folder (opsional)</span><input class="field" type="url" name="asset" maxlength="500" placeholder="https://drive.google.com/..."></label>
+          <label>Status<select class="control" name="status" id="form-status"></select></label>
+        </div>
+        <div class="notice error" id="form-notice" hidden></div>
+        <div class="dialog-foot"><span class="helper">Disimpan sebagai GitHub Issue.</span><div class="right"><button class="secondary" id="cancel-dialog" type="button">Batal</button><button class="primary" id="save-request" type="submit">Simpan request</button></div></div>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    'use strict';
+    const OWNER = 'beninganggadita11';
+    const REPO = 'Rockstar-Creative-Digital';
+    const API_ROOT = 'https://api.github.com';
+    const STATUSES = ['Backlog', 'On Progress', 'Review', 'Revision', 'Scheduled', 'Published'];
+    const MARKER = '<!-- DIGITAL_MEDIA_REQUEST_V1 -->';
+    let token = '';
+    let requests = [];
+    let editingIssue = null;
+    const $ = (selector) => document.querySelector(selector);
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    }
+    function localDate() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+    }
+    function dateLabel(value) {
+      if (!value) return 'Belum ditentukan';
+      const date = new Date(`${value}T00:00:00`);
+      return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',year:'numeric'}).format(date);
+    }
+    function showNotice(element, message) {
+      element.textContent = message;
+      element.hidden = false;
+    }
+    function clearNotice(element) { element.textContent = ''; element.hidden = true; }
+    function apiMessage(data, status) {
+      if (status === 401) return 'Token tidak valid atau sudah kedaluwarsa. Periksa token lalu coba lagi.';
+      if (status === 403) return 'GitHub menolak akses. Pastikan token memiliki izin Issues: Read and write untuk repository ini.';
+      if (status === 404) return 'Repository tidak ditemukan atau token tidak memiliki akses ke repository private ini.';
+      return data?.message || `Permintaan GitHub gagal (HTTP ${status}).`;
+    }
+    async function api(path, options = {}) {
+      const url = path.startsWith('https://') ? path : `${API_ROOT}${path}`;
+      const response = await fetch(url, { ...options, headers: { 'Accept':'application/vnd.github+json', 'Authorization':`Bearer ${token}`, 'X-GitHub-Api-Version':'2022-11-28', ...(options.body ? {'Content-Type':'application/json'} : {}), ...options.headers } });
+      let data = null;
+      if (response.status !== 204) {
+        try { data = await response.json(); } catch { data = null; }
+      }
+      if (!response.ok) throw new Error(apiMessage(data, response.status));
+      return { data, link:response.headers.get('Link') || '' };
+    }
+    function hasNext(link) { return /rel="next"/.test(link); }
+    function readIssue(issue) {
+      const body = issue.body || '';
+      if (!body.includes(MARKER)) return null;
+      const content = body.slice(body.indexOf(MARKER) + MARKER.length).trimStart();
+      const briefMarker = '\nBrief:\n';
+      const briefIndex = content.indexOf(briefMarker);
+      if (briefIndex < 0) return null;
+      const header = content.slice(0, briefIndex).split('\n');
+      const values = {};
+      for (const line of header) {
+        const match = line.match(/^(Due Date|PIC|Status|Asset):\s*(.*)$/);
+        if (match) values[match[1]] = match[2];
+      }
+      return { number:issue.number, url:issue.html_url, content:issue.title, dueDate:values['Due Date'] || '', pic:values.PIC || '', status:STATUSES.includes(values.Status) ? values.Status : 'Backlog', asset:values.Asset || '', brief:content.slice(briefIndex + briefMarker.length).trim(), updatedAt:issue.updated_at };
+    }
+    function writeBody(item) {
+      const clean = (value) => String(value || '').replace(/\r/g,'').trim();
+      return `${MARKER}\nDue Date: ${clean(item.dueDate)}\nPIC: ${clean(item.pic)}\nStatus: ${clean(item.status)}\nAsset: ${clean(item.asset)}\nBrief:\n${clean(item.brief)}`;
+    }
+    async function loadRequests() {
+      const all = [];
+      let path = `/repos/${OWNER}/${REPO}/issues?state=all&per_page=100&sort=updated&direction=desc`;
+      while (path) {
+        const result = await api(path);
+        for (const issue of result.data || []) {
+          if (!issue.pull_request) {
+            const parsed = readIssue(issue);
+            if (parsed) all.push(parsed);
+          }
+        }
+        path = hasNext(result.link) ? result.link.match(/<([^>]+)>;\s*rel="next"/)[1] : '';
+      }
+      requests = all;
+      render();
+    }
+    function updateSummary() {
+      const today = localDate();
+      $('#stat-total').textContent = requests.length;
+      $('#stat-active').textContent = requests.filter((item) => item.status !== 'Published').length;
+      $('#stat-today').textContent = requests.filter((item) => item.dueDate === today && item.status !== 'Published').length;
+      $('#stat-overdue').textContent = requests.filter((item) => item.dueDate && item.dueDate < today && item.status !== 'Published').length;
+    }
+    function render() {
+      updateSummary();
+      const query = $('#search').value.trim().toLowerCase();
+      const status = $('#status-filter').value;
+      const filtered = requests.filter((item) => (!status || item.status === status) && (!query || `${item.content} ${item.brief} ${item.pic}`.toLowerCase().includes(query)))
+        .sort((a,b) => (a.dueDate || '9999-12-31').localeCompare(b.dueDate || '9999-12-31'));
+      $('#result-count').textContent = `${filtered.length} request${filtered.length === 1 ? '' : ''}`;
+      const list = $('#request-list');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty"><b>${requests.length ? 'Tidak ada request yang cocok' : 'Belum ada request'}</b>${requests.length ? 'Coba ubah kata kunci atau filter.' : 'Buat request pertama untuk mulai mengatur pekerjaan tim.'}</div>`;
+        return;
+      }
+      const today = localDate();
+      list.innerHTML = filtered.map((item) => {
+        const dueClass = item.status !== 'Published' && item.dueDate < today ? 'overdue' : item.status !== 'Published' && item.dueDate === today ? 'today' : '';
+        const asset = item.asset ? `<a class="asset-link" href="${escapeHTML(item.asset)}" target="_blank" rel="noreferrer">Buka asset ↗</a>` : '—';
+        return `<article class="request">
+          <div class="request-main"><div class="request-title"><a href="${escapeHTML(item.url)}" target="_blank" rel="noreferrer">${escapeHTML(item.content)} ↗</a></div><div class="request-brief">${escapeHTML(item.brief)}</div></div>
+          <div><div class="cell-label">Due Date</div><div class="cell-value due ${dueClass}">${escapeHTML(dateLabel(item.dueDate))}</div></div>
+          <div><div class="cell-label">Asset</div><div class="cell-value">${asset}</div></div>
+          <div><div class="cell-label">PIC</div><div class="cell-value">${escapeHTML(item.pic || '—')}</div></div>
+          <div><span class="status" data-status="${escapeHTML(item.status)}">${escapeHTML(item.status)}</span><div class="row-actions"><button class="ghost edit-button" data-issue="${item.number}">Edit</button></div></div>
+        </article>`;
+      }).join('');
+      list.querySelectorAll('.edit-button').forEach((button) => button.addEventListener('click', () => openEditor(Number(button.dataset.issue))));
+    }
+    function openEditor(issueNumber = null) {
+      editingIssue = issueNumber ? requests.find((item) => item.number === issueNumber) : null;
+      const form = $('#request-form');
+      form.reset();
+      $('#dialog-title').textContent = editingIssue ? 'Edit request' : 'Buat request';
+      $('#save-request').textContent = editingIssue ? 'Simpan perubahan' : 'Simpan request';
+      clearNotice($('#form-notice'));
+      form.elements.content.value = editingIssue?.content || '';
+      form.elements.dueDate.value = editingIssue?.dueDate || '';
+      form.elements.brief.value = editingIssue?.brief || '';
+      form.elements.asset.value = editingIssue?.asset || '';
+      form.elements.pic.value = editingIssue?.pic || '';
+      form.elements.status.value = editingIssue?.status || 'Backlog';
+      $('#request-dialog').showModal();
+    }
+    async function saveRequest(event) {
+      event.preventDefault();
+      const button = $('#save-request');
+      const form = event.currentTarget;
+      const item = { content:form.elements.content.value.trim(), dueDate:form.elements.dueDate.value, brief:form.elements.brief.value.trim(), asset:form.elements.asset.value.trim(), pic:form.elements.pic.value.trim(), status:form.elements.status.value };
+      button.disabled = true;
+      button.textContent = 'Menyimpan…';
+      clearNotice($('#form-notice'));
+      try {
+        const payload = JSON.stringify({ title:item.content, body:writeBody(item) });
+        if (editingIssue) {
+          await api(`/repos/${OWNER}/${REPO}/issues/${editingIssue.number}`, { method:'PATCH', body:payload });
+        } else {
+          await api(`/repos/${OWNER}/${REPO}/issues`, { method:'POST', body:payload });
+        }
+        $('#request-dialog').close();
+        await loadRequests();
+        clearNotice($('#app-notice'));
+      } catch (error) {
+        showNotice($('#form-notice'), error.message || 'Request gagal disimpan. Coba lagi.');
+      } finally {
+        button.disabled = false;
+        button.textContent = editingIssue ? 'Simpan perubahan' : 'Simpan request';
+      }
+    }
+    async function connect(event) {
+      event.preventDefault();
+      const button = $('#connect-button');
+      const notice = $('#connect-notice');
+      const enteredToken = $('#token').value.trim();
+      clearNotice(notice);
+      if (!enteredToken) return;
+      button.disabled = true;
+      button.textContent = 'Menghubungkan…';
+      token = enteredToken;
+      try {
+        const [profile] = await Promise.all([api('/user'), api(`/repos/${OWNER}/${REPO}`)]);
+        await loadRequests();
+        $('#welcome-name').textContent = profile.data.name || profile.data.login;
+        $('#connected-user').textContent = profile.data.login;
+        $('#repo-link').href = `https://github.com/${OWNER}/${REPO}`;
+        $('#connect-view').hidden = true;
+        $('#workspace').hidden = false;
+        $('#token').value = '';
+      } catch (error) {
+        token = '';
+        showNotice(notice, error.message || 'Tidak dapat terhubung. Periksa token dan izin repository.');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Hubungkan repository';
+      }
+    }
+    async function refresh() {
+      const button = $('#refresh');
+      button.disabled = true;
+      button.textContent = 'Memuat…';
+      try {
+        await loadRequests();
+        clearNotice($('#app-notice'));
+      } catch (error) {
+        showNotice($('#app-notice'), error.message || 'Gagal memuat request.');
+      } finally {
+        button.disabled = false;
+        button.textContent = '↻  Refresh';
+      }
+    }
+    function disconnect() {
+      token = '';
+      requests = [];
+      $('#workspace').hidden = true;
+      $('#connect-view').hidden = false;
+      clearNotice($('#connect-notice'));
+    }
+    for (const status of STATUSES) {
+      const option = document.createElement('option');
+      option.value = status;
+      option.textContent = status;
+      $('#status-filter').append(option.cloneNode(true));
+      $('#form-status').append(option);
+    }
+    $('#connect-form').addEventListener('submit', connect);
+    $('#request-form').addEventListener('submit', saveRequest);
+    $('#new-request').addEventListener('click', () => openEditor());
+    $('#refresh').addEventListener('click', refresh);
+    $('#disconnect').addEventListener('click', disconnect);
+    $('#search').addEventListener('input', render);
+    $('#status-filter').addEventListener('change', render);
+    $('#close-dialog').addEventListener('click', () => $('#request-dialog').close());
+    $('#cancel-dialog').addEventListener('click', () => $('#request-dialog').close());
+    $('#request-dialog').addEventListener('click', (event) => { if (event.target === $('#request-dialog')) $('#request-dialog').close(); });
+  </script>
+</body>
+</html>
